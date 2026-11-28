@@ -64,7 +64,11 @@ document.querySelectorAll('.highlight.prize, .timeline-label.award, .highlight.s
       }
     }
     button('Previous','Previous experience page',page-1,page===0);
-    for (let i=0;i<pages;i++) button(String(i+1),`Experience page ${i+1}`,i,false,i===page);
+    const maxBlocks = mobile.matches && pages > 5 ? 5 : pages;
+    const startPage = Math.max(0, Math.min(page - Math.floor(maxBlocks / 2), pages - maxBlocks));
+    for (let i = startPage; i < startPage + maxBlocks; i++) {
+      button(String(i + 1), `Experience page ${i + 1}`, i, false, i === page);
+    }
     button('Next','Next experience page',page+1,page===pages-1);
   }
   function resizePages() {
@@ -281,7 +285,7 @@ if (printResumeBtn) {
     for (let y = yMin; y < yMax; y += step) {
       for (let x = xMin; x < xMax; x += step) {
         const alpha = data[(y * vw + x) * 4 + 3];
-        if (alpha > 80) {
+        if (alpha > 45) {
           pts.push({ x, y, alpha: alpha / 255, isMuted: isMutedFlag });
         }
       }
@@ -330,7 +334,7 @@ if (printResumeBtn) {
       for (let x = 0; x < w; x += step) {
         const idx = (y * w + x) * 4;
         const alpha = data[idx + 3];
-        if (alpha > 80) {
+        if (alpha > 45) {
           pts.push({
             tx: x,
             ty: y,
@@ -344,7 +348,7 @@ if (printResumeBtn) {
     return pts;
   }
 
-  function startMorph() {
+  function startMorph(attempt = 0) {
     const vw = introCanvas.clientWidth || window.innerWidth;
     const vh = introCanvas.clientHeight || window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -361,6 +365,10 @@ if (printResumeBtn) {
     const h1Rect = h1.getBoundingClientRect();
 
     if (!introPts.length || !targetPts.length) {
+      if (attempt < 8) {
+        requestAnimationFrame(() => startMorph(attempt + 1));
+        return;
+      }
       h1.classList.remove('particles-managed', 'particles-active');
       introScreen.remove();
       introCanvas.remove();
@@ -490,7 +498,10 @@ if (printResumeBtn) {
   }
 
   if (document.fonts?.ready) {
-    document.fonts.ready.then(runTypewriter);
+    Promise.race([
+      document.fonts.ready,
+      new Promise(resolve => setTimeout(resolve, 1200))
+    ]).then(runTypewriter);
   } else {
     window.addEventListener('load', runTypewriter, { once: true });
   }
