@@ -199,6 +199,31 @@ if (printResumeBtn) {
   printResumeBtn.addEventListener('click', () => window.print());
 }
 
+// Mobile full-screen navigation toggle.
+(() => {
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.querySelector('#mobile-menu');
+  if (!toggle || !menu) return;
+
+  function setMenu(open) {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  toggle.addEventListener('click', () => setMenu(menu.hidden));
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) setMenu(false);
+  });
+  window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
+    if (event.matches && !menu.hidden) setMenu(false);
+  });
+})();
+
 // Full-screen "Hamriley.dev" typewriter intro -> hold -> decompose into particles -> smooth morph into "Htoo Myat Min Eain." + navbar drop.
 (() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
