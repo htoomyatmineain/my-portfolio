@@ -199,12 +199,18 @@ const openResumeBtn = document.querySelector('#open-resume');
 const closeResumeBtn = document.querySelector('#close-resume');
 const printResumeBtn = document.querySelector('#print-resume');
 if (openResumeBtn && resumeModal) {
-  openResumeBtn.addEventListener('click', () => resumeModal.showModal());
+  openResumeBtn.addEventListener('click', () => {
+    document.body.style.overflow = 'hidden';
+    resumeModal.showModal();
+  });
 }
 if (closeResumeBtn && resumeModal) {
   closeResumeBtn.addEventListener('click', () => resumeModal.close());
 }
 if (resumeModal) {
+  resumeModal.addEventListener('close', () => {
+    document.body.style.overflow = '';
+  });
   resumeModal.addEventListener('click', event => {
     if (event.target === resumeModal) resumeModal.close();
   });
