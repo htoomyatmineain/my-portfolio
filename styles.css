@@ -278,6 +278,18 @@ body{background-image:linear-gradient(90deg,transparent calc(50% - 601px),var(--
 @keyframes mobile-menu-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 .hero-role{margin-bottom:16px}
 @media(max-width:600px){.hero-role{font-size:clamp(14px,4vw,17px);line-height:1.4}}
+.contact-actions{margin-top:26px}
+.resume-trigger{border:1px solid var(--ink);cursor:pointer;font-family:inherit}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px 24px}
+.resume-modal{width:min(980px,calc(100% - 24px));max-height:90dvh;margin:auto;padding:34px;border:1px solid var(--line);background:#fff;color:var(--ink);overflow-y:auto;box-shadow:0 24px 70px #1d1d1f24}
+.resume-modal::backdrop{background:#1d1d1f66;backdrop-filter:blur(4px)}
+.resume-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.resume-modal-head .eyebrow{margin-bottom:10px}
+.resume-modal-head h2{font-size:clamp(30px,4vw,46px);margin-bottom:6px}
+.resume-close{background:#fff;color:var(--ink);cursor:pointer;font-family:inherit;margin-top:0;padding:10px 18px;font-size:13px;font-weight:600}
+.resume-close:hover{background:#ebebef;border-color:#8f8f99}
+@media(max-width:600px){.resume-modal{padding:20px;width:calc(100% - 16px)}.resume-modal-head{margin-bottom:20px;padding-bottom:16px}}
+@media print{.resume-modal{position:static;width:100%;max-height:none;border:0;padding:0;box-shadow:none;overflow:visible}.resume-modal::backdrop{display:none}}
 
 
 

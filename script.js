@@ -194,7 +194,21 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   sync();
 })();
 
+const resumeModal = document.querySelector('#resume-modal');
+const openResumeBtn = document.querySelector('#open-resume');
+const closeResumeBtn = document.querySelector('#close-resume');
 const printResumeBtn = document.querySelector('#print-resume');
+if (openResumeBtn && resumeModal) {
+  openResumeBtn.addEventListener('click', () => resumeModal.showModal());
+}
+if (closeResumeBtn && resumeModal) {
+  closeResumeBtn.addEventListener('click', () => resumeModal.close());
+}
+if (resumeModal) {
+  resumeModal.addEventListener('click', event => {
+    if (event.target === resumeModal) resumeModal.close();
+  });
+}
 if (printResumeBtn) {
   printResumeBtn.addEventListener('click', () => window.print());
 }
